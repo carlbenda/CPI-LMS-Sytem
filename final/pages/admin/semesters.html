@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semesters - CPI Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <aside class="sidebar admin-theme">
+            <div class="sidebar-header">
+                <div class="institute-logo"><i class="bi bi-mortarboard-fill"></i></div>
+                <div class="sidebar-title">CPI Admin</div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html" class="nav-link"><i
+                                    class="bi bi-speedometer2"></i><span class="nav-link-text">Dashboard</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Academic</div>
+                    <ul>
+                        <li class="nav-item"><a href="departments.html" class="nav-link"><i
+                                    class="bi bi-building"></i><span class="nav-link-text">Departments</span></a></li>
+                        <li class="nav-item"><a href="sessions.html" class="nav-link"><i
+                                    class="bi bi-calendar-range"></i><span class="nav-link-text">Sessions</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="semesters.html" class="nav-link active">
+                                <i class="bi bi-calendar3"></i>
+                                <span class="nav-link-text">Semesters</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="classes.html" class="nav-link">
+                                <i class="bi bi-door-open"></i>
+                                <span class="nav-link-text">Classes</span>
+                            </a>
+                        </li>
+                        <li class="nav-item"><a href="courses.html" class="nav-link"><i class="bi bi-book"></i><span
+                                    class="nav-link-text">Courses</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Users</div>
+                    <ul>
+                        <li class="nav-item"><a href="instructors.html" class="nav-link"><i
+                                    class="bi bi-person-workspace"></i><span
+                                    class="nav-link-text">Instructors</span></a></li>
+                        <li class="nav-item"><a href="students.html" class="nav-link"><i class="bi bi-people"></i><span
+                                    class="nav-link-text">Students</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Operations</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="attendance.html" class="nav-link">
+                                <i class="bi bi-clipboard-check"></i>
+                                <span class="nav-link-text">Attendance</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="exams.html" class="nav-link">
+                                <i class="bi bi-file-earmark-text"></i>
+                                <span class="nav-link-text">Exams</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="results.html" class="nav-link">
+                                <i class="bi bi-trophy"></i>
+                                <span class="nav-link-text">Results</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="events.html" class="nav-link">
+                                <i class="bi bi-megaphone"></i>
+                                <span class="nav-link-text">Events & Notices</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="roles.html" class="nav-link">
+                                <i class="bi bi-shield-lock"></i>
+                                <span class="nav-link-text">Roles & Permissions</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <div class="content-wrapper">
+            <nav class="navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggler">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h4 class="navbar-title mb-0">Semesters</h4>
+                </div>
+                <div class="navbar-right">
+                    <div class="navbar-icon" id="theme-toggle" title="Toggle Dark Mode">
+                        <i class="bi bi-moon-stars-fill"></i>
+                    </div>
+                    <div class="navbar-icon dropdown">
+                        <a href="inbox.html" class="text-dark">
+                            <i class="bi bi-envelope"></i>
+                            <span class="badge">5</span>
+                        </a>
+                    </div>
+                    <div class="dropdown">
+                        <div class="navbar-profile" data-toggle="dropdown">
+                            <img src="https://ui-avatars.com/api/?name=Admin&background=1a2a6c&color=fff" alt="Admin"
+                                class="avatar">
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="main-content page-animate">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <h1 class="page-title">Semester Management</h1>
+                            <p class="page-subtitle">Manage academic semesters and curriculum structure</p>
+                        </div>
+                        <button class="btn btn-primary" data-toggle="modal" data-target="#addSemesterModal">
+                            <i class="bi bi-plus-circle"></i> Add Semester
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Semesters Grid -->
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card card-hover">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="stat-icon" style="background: var(--admin-gradient);">
+                                        <i class="bi bi-1-circle"></i>
+                                    </div>
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-icon" data-toggle="dropdown">
+                                            <i class="bi bi-three-dots-vertical"></i>
+                                        </button>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <a class="dropdown-item" href="#" data-toggle="modal"
+                                                data-target="#editSemesterModal"><i class="bi bi-pencil me-2"></i>
+                                                Edit</a>
+                                            <a class="dropdown-item text-danger" href="#"><i
+                                                    class="bi bi-trash me-2"></i> Delete</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h5 class="mb-2">1st Semester</h5>
+                                <p class="text-muted small mb-3">Code: SEM-01</p>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <div class="text-center p-2 bg-light rounded">
+                                            <div class="fw-bold">6</div>
+                                            <small class="text-muted">Courses</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="text-center p-2 bg-light rounded">
+                                            <div class="fw-bold">1280</div>
+                                            <small class="text-muted">Students</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline w-100"><i class="bi bi-eye"></i> View
+                                    Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card card-hover">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="stat-icon" style="background: var(--admin-gradient);">
+                                        <i class="bi bi-3-circle"></i>
+                                    </div>
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-icon" data-toggle="dropdown">
+                                            <i class="bi bi-three-dots-vertical"></i>
+                                        </button>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <a class="dropdown-item" href="#" data-toggle="modal"
+                                                data-target="#editSemesterModal"><i class="bi bi-pencil me-2"></i>
+                                                Edit</a>
+                                            <a class="dropdown-item text-danger" href="#"><i
+                                                    class="bi bi-trash me-2"></i> Delete</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h5 class="mb-2">3rd Semester</h5>
+                                <p class="text-muted small mb-3">Code: SEM-03</p>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <div class="text-center p-2 bg-light rounded">
+                                            <div class="fw-bold">7</div>
+                                            <small class="text-muted">Courses</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="text-center p-2 bg-light rounded">
+                                            <div class="fw-bold">1150</div>
+                                            <small class="text-muted">Students</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline w-100"><i class="bi bi-eye"></i> View
+                                    Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card card-hover">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="stat-icon" style="background: var(--admin-gradient);">
+                                        <i class="bi bi-5-circle"></i>
+                                    </div>
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-icon" data-toggle="dropdown">
+                                            <i class="bi bi-three-dots-vertical"></i>
+                                        </button>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <a class="dropdown-item" href="#" data-toggle="modal"
+                                                data-target="#editSemesterModal"><i class="bi bi-pencil me-2"></i>
+                                                Edit</a>
+                                            <a class="dropdown-item text-danger" href="#"><i
+                                                    class="bi bi-trash me-2"></i> Delete</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h5 class="mb-2">5th Semester</h5>
+                                <p class="text-muted small mb-3">Code: SEM-05</p>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <div class="text-center p-2 bg-light rounded">
+                                            <div class="fw-bold">8</div>
+                                            <small class="text-muted">Courses</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="text-center p-2 bg-light rounded">
+                                            <div class="fw-bold">980</div>
+                                            <small class="text-muted">Students</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline w-100"><i class="bi bi-eye"></i> View
+                                    Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Semester Modal -->
+    <div class="modal fade" id="addSemesterModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Semester</h5>
+                    <button type="button" class="btn-close" data-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Semester Name</label>
+                            <input type="text" class="form-control" placeholder="e.g. 1st Semester" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Semester Code</label>
+                            <input type="text" class="form-control" placeholder="e.g. SEM-01" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Coordinator</label>
+                            <select class="form-control">
+                                <option>Select Coordinator</option>
+                                <option>Dr. Ahmed Khan</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Create Semester</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Semester Modal -->
+    <div class="modal fade" id="editSemesterModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Semester</h5>
+                    <button type="button" class="btn-close" data-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Semester Name</label>
+                            <input type="text" class="form-control" value="1st Semester" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Semester Code</label>
+                            <input type="text" class="form-control" value="SEM-01" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Coordinator</label>
+                            <select class="form-control">
+                                <option>Select Coordinator</option>
+                                <option selected>Dr. Ahmed Khan</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Update Semester</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exams - CPI Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <aside class="sidebar admin-theme">
+            <div class="sidebar-header">
+                <div class="institute-logo"><i class="bi bi-mortarboard-fill"></i></div>
+                <div class="sidebar-title">CPI Admin</div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html" class="nav-link"><i
+                                    class="bi bi-speedometer2"></i><span class="nav-link-text">Dashboard</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Operations</div>
+                    <ul>
+                        <li class="nav-item"><a href="exams.html" class="nav-link active"><i
+                                    class="bi bi-file-earmark-text"></i><span class="nav-link-text">Exams</span></a>
+                        </li>
+                        <li class="nav-item"><a href="results.html" class="nav-link"><i class="bi bi-trophy"></i><span
+                                    class="nav-link-text">Results</span></a></li>
+                        <li class="nav-item"><a href="events.html" class="nav-link"><i class="bi bi-megaphone"></i><span
+                                    class="nav-link-text">Events & Notices</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="roles.html" class="nav-link">
+                                <i class="bi bi-shield-lock"></i>
+                                <span class="nav-link-text">Roles & Permissions</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <div class="content-wrapper">
+            <nav class="navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggler">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h4 class="navbar-title mb-0">Exam Management</h4>
+                </div>
+                <div class="navbar-right">
+                    <div class="navbar-icon" id="theme-toggle" title="Toggle Dark Mode">
+                        <i class="bi bi-moon-stars-fill"></i>
+                    </div>
+                    <div class="navbar-icon dropdown">
+                        <a href="inbox.html" class="text-dark">
+                            <i class="bi bi-envelope"></i>
+                            <span class="badge">5</span>
+                        </a>
+                    </div>
+                    <div class="dropdown">
+                        <div class="navbar-profile" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+                            <img src="https://ui-avatars.com/api/?name=Admin&background=1a2a6c&color=fff" alt="Admin"
+                                class="avatar">
+                        </div>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i> Settings</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="../auth/login.html"><i
+                                        class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="main-content page-animate">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <h1 class="page-title">Examination Management</h1>
+                            <p class="page-subtitle">Schedule and manage all examinations</p>
+                        </div>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#scheduleExamModal">
+                            <i class="bi bi-plus-circle"></i> Schedule Exam
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="stat-card" style="background: var(--admin-gradient);">
+                            <div class="card-body text-center text-white">
+                                <div class="stat-value counter" data-target="24">0</div>
+                                <div class="stat-label">Total Exams</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                            <div class="card-body text-center text-white">
+                                <div class="stat-value counter" data-target="6">0</div>
+                                <div class="stat-label">Upcoming</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                            <div class="card-body text-center text-white">
+                                <div class="stat-value counter" data-target="12">0</div>
+                                <div class="stat-label">Completed</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);">
+                            <div class="card-body text-center text-white">
+                                <div class="stat-value counter" data-target="6">0</div>
+                                <div class="stat-label">Ongoing</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Exams -->
+                <div class="card card-hover mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-calendar-event"></i> Upcoming Examinations</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-wrapper">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Exam Name</th>
+                                        <th>Course</th>
+                                        <th>Department</th>
+                                        <th>Date & Time</th>
+                                        <th>Duration</th>
+                                        <th>Participants</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Mid-Term Exam</strong></td>
+                                        <td>Data Structures</td>
+                                        <td>Computer Technology</td>
+                                        <td>
+                                            <small class="text-muted">
+                                                <i class="bi bi-calendar"></i> Dec 20, 2025<br>
+                                                <i class="bi bi-clock"></i> 10:00 AM
+                                            </small>
+                                        </td>
+                                        <td>90 min</td>
+                                        <td><span class="badge badge-info">52</span></td>
+                                        <td><span class="badge badge-warning">Upcoming</span></td>
+                                        <td>
+                                            <div class="d-flex gap-1">
+                                                <button class="btn btn-sm btn-outline" title="View"><i
+                                                        class="bi bi-eye"></i></button>
+                                                <button class="btn btn-sm btn-outline" title="Edit"
+                                                    data-bs-toggle="modal" data-bs-target="#editExamModal"><i
+                                                        class="bi bi-pencil"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Final Exam</strong></td>
+                                        <td>Computer Networks</td>
+                                        <td>Computer Technology</td>
+                                        <td>
+                                            <small class="text-muted">
+                                                <i class="bi bi-calendar"></i> Dec 25, 2025<br>
+                                                <i class="bi bi-clock"></i> 02:00 PM
+                                            </small>
+                                        </td>
+                                        <td>120 min</td>
+                                        <td><span class="badge badge-info">48</span></td>
+                                        <td><span class="badge badge-warning">Upcoming</span></td>
+                                        <td>
+                                            <div class="d-flex gap-1">
+                                                <button class="btn btn-sm btn-outline"><i
+                                                        class="bi bi-eye"></i></button>
+                                                <button class="btn btn-sm btn-outline" data-toggle="modal"
+                                                    data-target="#editExamModal"><i class="bi bi-pencil"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Exams -->
+                <div class="card card-hover">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="bi bi-list-ul"></i> All Examinations</h5>
+                        <div class="d-flex gap-2">
+                            <select class="form-control form-control-sm" style="width: auto;">
+                                <option>All Statuses</option>
+                                <option>Upcoming</option>
+                                <option>Ongoing</option>
+                                <option>Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="card border">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div>
+                                                <h6 class="mb-1">Web Technology Mid-Term</h6>
+                                                <small class="text-muted">CT 5th Semester</small>
+                                            </div>
+                                            <span class="badge badge-success">Completed</span>
+                                        </div>
+                                        <div class="mb-3">
+                                            <small class="text-muted d-block"><i class="bi bi-calendar"></i> Dec 15,
+                                                2025 • 10:00 AM</small>
+                                            <small class="text-muted d-block"><i class="bi bi-people"></i> 45
+                                                Students</small>
+                                            <small class="text-muted d-block"><i class="bi bi-geo-alt"></i> Hall Room
+                                                1</small>
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-outline flex-1"><i class="bi bi-eye"></i>
+                                                View</button>
+                                            <button class="btn btn-sm btn-primary flex-1"><i
+                                                    class="bi bi-file-earmark-text"></i> Results</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="card border">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div>
+                                                <h6 class="mb-1">Database Final Exam</h6>
+                                                <small class="text-muted">CT 4th Semester</small>
+                                            </div>
+                                            <span class="badge badge-primary">Ongoing</span>
+                                        </div>
+                                        <div class="mb-3">
+                                            <small class="text-muted d-block"><i class="bi bi-calendar"></i> Dec 19,
+                                                2025 • 02:00 PM</small>
+                                            <small class="text-muted d-block"><i class="bi bi-people"></i> 50 Students •
+                                                38 Active</small>
+                                            <small class="text-muted d-block"><i class="bi bi-laptop"></i> Online
+                                                Exam</small>
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-primary flex-1"><i class="bi bi-graph-up"></i>
+                                                Monitor</button>
+                                            <button class="btn btn-sm btn-outline flex-1"><i class="bi bi-gear"></i>
+                                                Settings</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Schedule Exam Modal -->
+    <div class="modal fade" id="scheduleExamModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Schedule New Exam</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Exam Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" placeholder="e.g. Mid-Term 2025" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Exam Type <span class="text-danger">*</span></label>
+                                <select class="form-select" required>
+                                    <option selected>Written</option>
+                                    <option>Online MCQ</option>
+                                    <option>Practical</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Course <span class="text-danger">*</span></label>
+                                <select class="form-select" required>
+                                    <option selected>Select Course...</option>
+                                    <option>Data Structures</option>
+                                    <option>Computer Networks</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Department</label>
+                                <input type="text" class="form-control" value="Computer Technology" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Date <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Time <span class="text-danger">*</span></label>
+                                <input type="time" class="form-control" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Duration (Minutes) <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" placeholder="90" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Total Marks</label>
+                                <input type="number" class="form-control" placeholder="100">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Room / Hall</label>
+                                <input type="text" class="form-control" placeholder="Hall Room 1">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Instructions</label>
+                                <textarea class="form-control" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Schedule Exam</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Exam Modal -->
+    <div class="modal fade" id="editExamModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Exam Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Exam Name</label>
+                                <input type="text" class="form-control" value="Mid-Term Exam">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Exam Type</label>
+                                <select class="form-select">
+                                    <option selected>Written</option>
+                                    <option>Online MCQ</option>
+                                    <option>Practical</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Course</label>
+                                <select class="form-select">
+                                    <option selected>Data Structures</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Department</label>
+                                <input type="text" class="form-control" value="Computer Technology" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Date</label>
+                                <input type="date" class="form-control" value="2025-12-20">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Time</label>
+                                <input type="time" class="form-control" value="10:00">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Duration (Minutes)</label>
+                                <input type="number" class="form-control" value="90">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Total Marks</label>
+                                <input type="number" class="form-control" value="60">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Room / Hall</label>
+                                <input type="text" class="form-control" value="Hall Room 1">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Status</label>
+                                <select class="form-select">
+                                    <option selected>Upcoming</option>
+                                    <option>Ongoing</option>
+                                    <option>Completed</option>
+                                    <option>Postponed</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/app.js"></script>
+</body>
+
+</html>

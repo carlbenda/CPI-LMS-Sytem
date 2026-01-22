@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Cumilla Polytechnic Institute</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/layouts.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar admin-theme">
+            <div class="sidebar-header">
+                <div class="institute-logo">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <div class="sidebar-title">CPI Admin</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <!-- Dashboard -->
+                <div class="nav-section">
+                    <ul>
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link active">
+                                <i class="bi bi-speedometer2"></i>
+                                <span class="nav-link-text">Dashboard</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Academic Management -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Academic</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="departments.html" class="nav-link">
+                                <i class="bi bi-building"></i>
+                                <span class="nav-link-text">Departments</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="sessions.html" class="nav-link">
+                                <i class="bi bi-calendar-range"></i>
+                                <span class="nav-link-text">Sessions</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="semesters.html" class="nav-link">
+                                <i class="bi bi-calendar3"></i>
+                                <span class="nav-link-text">Semesters</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="classes.html" class="nav-link">
+                                <i class="bi bi-door-open"></i>
+                                <span class="nav-link-text">Classes</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="courses.html" class="nav-link">
+                                <i class="bi bi-book"></i>
+                                <span class="nav-link-text">Courses</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- User Management -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Users</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="instructors.html" class="nav-link">
+                                <i class="bi bi-person-workspace"></i>
+                                <span class="nav-link-text">Instructors</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="students.html" class="nav-link">
+                                <i class="bi bi-people"></i>
+                                <span class="nav-link-text">Students</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Operations -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Operations</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="attendance.html" class="nav-link">
+                                <i class="bi bi-clipboard-check"></i>
+                                <span class="nav-link-text">Attendance</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="exams.html" class="nav-link">
+                                <i class="bi bi-file-earmark-text"></i>
+                                <span class="nav-link-text">Exams</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="results.html" class="nav-link">
+                                <i class="bi bi-trophy"></i>
+                                <span class="nav-link-text">Results</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="events.html" class="nav-link">
+                                <i class="bi bi-megaphone"></i>
+                                <span class="nav-link-text">Events & Notices</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Settings -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="roles.html" class="nav-link">
+                                <i class="bi bi-shield-lock"></i>
+                                <span class="nav-link-text">Roles & Permissions</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Sidebar Toggle Button Removed -->
+        </aside>
+
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+            <!-- Top Navbar -->
+            <nav class="navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggler">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h4 class="navbar-title mb-0">Dashboard</h4>
+                </div>
+
+                <div class="navbar-right">
+                    <!-- Search -->
+                    <div class="navbar-search d-none d-md-block">
+                        <i class="bi bi-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+
+                    <div class="navbar-icon" id="theme-toggle" title="Toggle Dark Mode">
+                        <i class="bi bi-moon-stars-fill"></i>
+                    </div>
+
+                    <!-- Notifications -->
+                    <!-- Notifications -->
+                    <div class="dropdown">
+                        <div class="navbar-icon" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell"></i>
+                            <span class="badge">3</span>
+                        </div>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <div class="dropdown-header">Notifications (3)</div>
+                            <a href="#" class="dropdown-item">
+                                <i class="bi bi-info-circle text-info"></i> New course material added
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <i class="bi bi-check-circle text-success"></i> Exam results published
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <i class="bi bi-exclamation-triangle text-warning"></i> System maintenance alert
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item text-center text-primary">View all</a>
+                        </div>
+                    </div>
+
+                    <!-- Messages -->
+                    <!-- Messages -->
+                    <div class="dropdown">
+                        <div class="navbar-icon" data-bs-toggle="dropdown">
+                            <i class="bi bi-envelope"></i>
+                            <span class="badge">5</span>
+                        </div>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <div class="dropdown-header">Messages (5)</div>
+                            <a href="#" class="dropdown-item">
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=random"
+                                        class="avatar-sm rounded-circle">
+                                    <div>
+                                        <div class="fw-bold" style="font-size: 12px;">John Doe</div>
+                                        <div class="text-truncate" style="max-width: 150px; font-size: 11px;">Can we
+                                            reschedule the meeting?</div>
+                                    </div>
+                                </div>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item text-center text-primary">View all messages</a>
+                        </div>
+                    </div>
+
+                    <!-- Profile -->
+                    <div class="dropdown">
+                        <div class="navbar-profile" data-bs-toggle="dropdown">
+                            <div class="navbar-profile-info d-none d-md-block">
+                                <span class="navbar-profile-name">Admin User</span>
+                                <span class="navbar-profile-role">Administrator</span>
+                            </div>
+                            <img src="https://ui-avatars.com/api/?name=Admin+User&background=1a2a6c&color=fff"
+                                alt="Admin" class="avatar">
+                        </div>
+
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item">
+                                <i class="bi bi-person"></i> Profile
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <i class="bi bi-gear"></i> Settings
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../auth/login.html" class="dropdown-item">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="main-content page-animate">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <h1 class="page-title">Dashboard Overview</h1>
+                            <p class="page-subtitle">Welcome back! Here's what's happening today.</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-primary">
+                                <i class="bi bi-download"></i> Export Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Breadcrumb -->
+                    <nav class="breadcrumb">
+                        <span class="breadcrumb-item active">Dashboard</span>
+                    </nav>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row g-4 mb-5 stagger-animate">
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card card-hover card-glass"
+                            style="background: linear-gradient(135deg, rgba(67, 56, 202, 0.9), rgba(99, 102, 241, 0.8));">
+                            <div class="card-body">
+                                <div class="stat-icon">
+                                    <i class="bi bi-building"></i>
+                                </div>
+                                <div class="stat-value counter" data-target="8" data-duration="2000">0</div>
+                                <div class="stat-label">Total Departments</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card card-hover card-glass"
+                            style="background: linear-gradient(135deg, rgba(2, 132, 199, 0.9), rgba(56, 189, 248, 0.8));">
+                            <div class="card-body">
+                                <div class="stat-icon">
+                                    <i class="bi bi-people"></i>
+                                </div>
+                                <div class="stat-value counter" data-target="2847" data-duration="2000">0</div>
+                                <div class="stat-label">Total Students</div>
+                                <span class="stat-trend">
+                                    <i class="bi bi-arrow-up"></i> 12% from last year
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card card-hover card-glass"
+                            style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(167, 139, 250, 0.8));">
+                            <div class="card-body">
+                                <div class="stat-icon">
+                                    <i class="bi bi-person-workspace"></i>
+                                </div>
+                                <div class="stat-value counter" data-target="142" data-duration="2000">0</div>
+                                <div class="stat-label">Total Instructors</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="stat-card card-hover card-glass"
+                            style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.9), rgba(251, 191, 36, 0.8));">
+                            <div class="card-body">
+                                <div class="stat-icon">
+                                    <i class="bi bi-calendar-check"></i>
+                                </div>
+                                <div class="stat-value counter" data-target="4" data-duration="2000">0</div>
+                                <div class="stat-label">Active Sessions</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts and Data -->
+                <div class="row g-4 mb-5">
+                    <!-- Enrollment Trends -->
+                    <div class="col-12 col-lg-8">
+                        <div class="card card-hover">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-graph-up"></i> Student Enrollment Trends</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="enrollmentChart" style="max-height: 300px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Department Distribution -->
+                    <div class="col-12 col-lg-4">
+                        <div class="card card-hover">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-pie-chart"></i> Departments</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="list-group">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span><i class="bi bi-circle-fill text-primary" style="font-size: 10px;"></i>
+                                            Computer</span>
+                                        <span class="badge badge-primary">856</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span><i class="bi bi-circle-fill text-success" style="font-size: 10px;"></i>
+                                            Civil</span>
+                                        <span class="badge badge-success">724</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span><i class="bi bi-circle-fill text-warning" style="font-size: 10px;"></i>
+                                            Electrical</span>
+                                        <span class="badge badge-warning">692</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span><i class="bi bi-circle-fill text-danger" style="font-size: 10px;"></i>
+                                            Mechanical</span>
+                                        <span class="badge badge-danger">575</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <canvas id="departmentChart" style="max-height: 200px;"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities & Quick Actions -->
+                <div class="row g-4">
+                    <!-- Recent Activities -->
+                    <div class="col-12 col-lg-7">
+                        <div class="card card-hover">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-activity"></i> Recent Activities</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="list-group">
+                                    <div class="d-flex gap-3 mb-4">
+                                        <div class="avatar bg-primary text-white d-flex align-items-center justify-content-center"
+                                            style="min-width: 40px;">
+                                            <i class="bi bi-person-plus"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="fw-semibold">New student enrolled</div>
+                                            <small class="text-muted">Md. Rahman joined Computer Technology<br>2 hours
+                                                ago</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex gap-3 mb-4">
+                                        <div class="avatar bg-success text-white d-flex align-items-center justify-content-center"
+                                            style="min-width: 40px;">
+                                            <i class="bi bi-check-circle"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="fw-semibold">Attendance completed</div>
+                                            <small class="text-muted">CT 5th Semester attendance submitted<br>4 hours
+                                                ago</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex gap-3 mb-4">
+                                        <div class="avatar bg-warning text-white d-flex align-items-center justify-content-center"
+                                            style="min-width: 40px;">
+                                            <i class="bi bi-file-earmark-text"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="fw-semibold">New exam scheduled</div>
+                                            <small class="text-muted">Mid-term exam for all
+                                                departments<br>Yesterday</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex gap-3">
+                                        <div class="avatar bg-info text-white d-flex align-items-center justify-content-center"
+                                            style="min-width: 40px;">
+                                            <i class="bi bi-megaphone"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="fw-semibold">Notice published</div>
+                                            <small class="text-muted">Holiday notice for National Day<br>2 days
+                                                ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="col-12 col-lg-5">
+                        <div class="card card-hover">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-lightning"></i> Quick Actions</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-3">
+                                    <a href="students.html"
+                                        class="btn btn-outline d-flex align-items-center justify-content-between">
+                                        <span><i class="bi bi-person-plus"></i> Add New Student</span>
+                                        <i class="bi bi-arrow-right"></i>
+                                    </a>
+
+                                    <a href="instructors.html"
+                                        class="btn btn-outline d-flex align-items-center justify-content-between">
+                                        <span><i class="bi bi-person-workspace"></i> Add Instructor</span>
+                                        <i class="bi bi-arrow-right"></i>
+                                    </a>
+
+                                    <a href="courses.html"
+                                        class="btn btn-outline d-flex align-items-center justify-content-between">
+                                        <span><i class="bi bi-book"></i> Create Course</span>
+                                        <i class="bi bi-arrow-right"></i>
+                                    </a>
+
+                                    <a href="events.html"
+                                        class="btn btn-outline d-flex align-items-center justify-content-between">
+                                        <span><i class="bi bi-megaphone"></i> Publish Notice</span>
+                                        <i class="bi bi-arrow-right"></i>
+                                    </a>
+
+                                    <a href="exams.html"
+                                        class="btn btn-outline d-flex align-items-center justify-content-between">
+                                        <span><i class="bi bi-file-earmark-text"></i> Schedule Exam</span>
+                                        <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-text">
+                        &copy; 2025 Cumilla Polytechnic Institute. All rights reserved.
+                    </div>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                        <a href="#" class="footer-link">Terms of Service</a>
+                        <a href="#" class="footer-link">Support</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="../../assets/js/app.js"></script>
+
+    <!-- Dashboard Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Stats Counter Animation
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = +counter.getAttribute('data-duration');
+                const increment = target / (duration / 16); // 60fps
+
+                let current = 0;
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCounter();
+            });
+
+            // Enrollment Chart
+            const ctxEnrollment = document.getElementById('enrollmentChart');
+            if (ctxEnrollment) {
+                new Chart(ctxEnrollment, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'New Enrolled Students',
+                            data: [65, 59, 80, 81, 56, 55],
+                            fill: true,
+                            borderColor: '#4f46e5',
+                            backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Department Chart
+            const ctxDept = document.getElementById('departmentChart');
+            if (ctxDept) {
+                new Chart(ctxDept, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Computer', 'Civil', 'Electrical', 'Mechanical'],
+                        datasets: [{
+                            data: [856, 724, 692, 575],
+                            backgroundColor: [
+                                '#4f46e5', // Computer (Primary)
+                                '#10b981', // Civil (Success)
+                                '#f59e0b', // Electrical (Warning)
+                                '#ef4444'  // Mechanical (Danger)
+                            ],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    usePointStyle: true,
+                                    padding: 20
+                                }
+                            }
+                        },
+                        cutout: '70%'
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

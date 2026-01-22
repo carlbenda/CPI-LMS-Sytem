@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices - CPI Student</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <aside class="sidebar student-theme d-none d-lg-block">
+            <div class="sidebar-header">
+                <div class="institute-logo"><i class="bi bi-mortarboard-fill"></i></div>
+                <div class="sidebar-title">CPI Student</div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-house"></i><span
+                                class="nav-link-text">Dashboard</span></a></li>
+                    <li class="nav-item"><a href="attendance.html" class="nav-link"><i
+                                class="bi bi-clipboard-check"></i><span class="nav-link-text">Attendance</span></a></li>
+                    <li class="nav-item"><a href="exam-participate.html" class="nav-link"><i
+                                class="bi bi-file-earmark-text"></i><span class="nav-link-text">Exams</span></a></li>
+                    <li class="nav-item"><a href="results.html" class="nav-link"><i class="bi bi-trophy"></i><span
+                                class="nav-link-text">Results</span></a></li>
+                    <li class="nav-item"><a href="notices.html" class="nav-link active"><i
+                                class="bi bi-megaphone"></i><span class="nav-link-text">Notices</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="content-wrapper">
+            <nav class="navbar">
+                <div class="navbar-left">
+                    <h4 class="navbar-title mb-0">Notices & Announcements</h4>
+                </div>
+                <div class="navbar-right">
+                    <div class="dropdown">
+                        <div class="navbar-profile" data-toggle="dropdown">
+                            <img src="https://ui-avatars.com/api/?name=Karim&background=0ea5e9&color=fff" alt="Student"
+                                class="avatar">
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="main-content page-animate">
+                <div class="page-header">
+                    <h1 class="page-title">Notices & Announcements</h1>
+                    <p class="page-subtitle">Stay updated with institute announcements</p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="card card-hover mb-4">
+                    <div class="card-body">
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-primary btn-sm">All Notices</button>
+                            <button class="btn btn-outline btn-sm">Exam Notices</button>
+                            <button class="btn btn-outline btn-sm">Results</button>
+                            <button class="btn btn-outline btn-sm">Events</button>
+                            <button class="btn btn-outline btn-sm">Holidays</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notices List -->
+                <div class="row g-4">
+                    <!-- Important Notice -->
+                    <div class="col-12">
+                        <div class="card card-hover border-danger">
+                            <div class="card-body">
+                                <div class="d-flex gap-3">
+                                    <div class="avatar bg-danger text-white d-flex align-items-center justify-content-center"
+                                        style="min-width: 56px; height: 56px;">
+                                        <i class="bi bi-exclamation-triangle-fill fs-4"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div>
+                                                <span class="badge badge-danger mb-2">IMPORTANT</span>
+                                                <h5 class="mb-1">Mid-Term Examination Schedule Published</h5>
+                                            </div>
+                                            <small class="text-muted">2 hours ago</small>
+                                        </div>
+                                        <p class="mb-3">
+                                            The mid-term examination for 5th semester (all departments) will commence
+                                            from December 20, 2025.
+                                            Students are requested to check the detailed schedule on the notice board
+                                            and prepare accordingly.
+                                            Admit cards will be available from December 18, 2025.
+                                        </p>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-danger">
+                                                <i class="bi bi-download"></i> Download Schedule
+                                            </button>
+                                            <button class="btn btn-sm btn-outline">
+                                                <i class="bi bi-share"></i> Share
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Regular Notices -->
+                    <div class="col-12">
+                        <div class="card card-hover">
+                            <div class="card-body">
+                                <div class="d-flex gap-3">
+                                    <div class="avatar bg-info text-white d-flex align-items-center justify-content-center"
+                                        style="min-width: 48px; height: 48px;">
+                                        <i class="bi bi-calendar-x fs-5"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <span class="badge badge-info mb-2">Holiday</span>
+                                                <h6 class="mb-1">Victory Day Holiday</h6>
+                                            </div>
+                                            <small class="text-muted">Yesterday</small>
+                                        </div>
+                                        <p class="text-muted mb-0">
+                                            The institute will remain closed on December 16, 2025 on the occasion of
+                                            Victory Day.
+                                            Classes will resume on December 17, 2025.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card card-hover">
+                            <div class="card-body">
+                                <div class="d-flex gap-3">
+                                    <div class="avatar bg-success text-white d-flex align-items-center justify-content-center"
+                                        style="min-width: 48px; height: 48px;">
+                                        <i class="bi bi-trophy fs-5"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <span class="badge badge-success mb-2">Result</span>
+                                                <h6 class="mb-1">4th Semester Results Published</h6>
+                                            </div>
+                                            <small class="text-muted">2 days ago</small>
+                                        </div>
+                                        <p class="text-muted mb-2">
+                                            The results for 4th semester final examination (all departments) have been
+                                            published.
+                                            Students can check their results online.
+                                        </p>
+                                        <a href="results.html" class="btn btn-sm btn-success">View My Results</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card card-hover">
+                            <div class="card-body">
+                                <div class="d-flex gap-3">
+                                    <div class="avatar bg-warning text-white d-flex align-items-center justify-content-center"
+                                        style="min-width: 48px; height: 48px;">
+                                        <i class="bi bi-calendar-event fs-5"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <span class="badge badge-warning mb-2">Event</span>
+                                                <h6 class="mb-1">Annual Sports Competition 2025</h6>
+                                            </div>
+                                            <small class="text-muted">3 days ago</small>
+                                        </div>
+                                        <p class="text-muted mb-0">
+                                            The annual sports competition will be held on January 10-12, 2026.
+                                            Interested students should
+                                            register with the sports department before December 31, 2025.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="card card-hover">
+                            <div class="card-body">
+                                <div class="d-flex gap-3">
+                                    <div class="avatar bg-primary text-white d-flex align-items-center justify-content-center"
+                                        style="min-width: 48px; height: 48px;">
+                                        <i class="bi bi-book fs-5"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <span class="badge badge-primary mb-2">Academic</span>
+                                                <h6 class="mb-1">Library New Books Arrival</h6>
+                                            </div>
+                                            <small class="text-muted">1 week ago</small>
+                                        </div>
+                                        <p class="text-muted mb-0">
+                                            The library has received 250 new computer science and engineering books.
+                                            Check the library catalog for the complete list.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Load More -->
+                <div class="text-center mt-5">
+                    <button class="btn btn-outline btn-lg">
+                        <i class="bi bi-arrow-clockwise"></i> Load More Notices
+                    </button>
+                </div>
+            </main>
+
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-text">&copy; 2025 Cumilla Polytechnic Institute</div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav d-lg-none">
+        <ul class="bottom-nav-list">
+            <li class="bottom-nav-item"><a href="dashboard.html" class="bottom-nav-link"><i
+                        class="bi bi-house"></i><span>Home</span></a></li>
+            <li class="bottom-nav-item"><a href="attendance.html" class="bottom-nav-link"><i
+                        class="bi bi-clipboard-check"></i><span>Attendance</span></a></li>
+            <li class="bottom-nav-item"><a href="exam-participate.html" class="bottom-nav-link"><i
+                        class="bi bi-file-earmark-text"></i><span>Exams</span></a></li>
+            <li class="bottom-nav-item"><a href="results.html" class="bottom-nav-link"><i
+                        class="bi bi-trophy"></i><span>Results</span></a></li>
+            <li class="bottom-nav-item"><a href="notices.html" class="bottom-nav-link active"><i
+                        class="bi bi-megaphone-fill"></i><span>Notices</span></a></li>
+        </ul>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/app.js"></script>
+</body>
+
+</html>

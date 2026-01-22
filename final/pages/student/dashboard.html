@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Cumilla Polytechnic Institute</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <!-- Sidebar for Desktop -->
+        <aside class="sidebar student-theme d-none d-lg-block">
+            <div class="sidebar-header">
+                <div class="institute-logo">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <div class="sidebar-title">CPI Student</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="dashboard.html" class="nav-link active">
+                            <i class="bi bi-house"></i>
+                            <span class="nav-link-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="attendance.html" class="nav-link">
+                            <i class="bi bi-clipboard-check"></i>
+                            <span class="nav-link-text">My Attendance</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="exam-participate.html" class="nav-link">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span class="nav-link-text">Exams</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="results.html" class="nav-link">
+                            <i class="bi bi-trophy"></i>
+                            <span class="nav-link-text">Results</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="migration.html" class="nav-link">
+                            <i class="bi bi-arrow-up-circle"></i>
+                            <span class="nav-link-text">Migration</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="notices.html" class="nav-link">
+                            <i class="bi bi-megaphone"></i>
+                            <span class="nav-link-text">Notices</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="content-wrapper">
+            <!-- Navbar -->
+            <nav class="navbar">
+                <div class="navbar-left">
+                    <button class="navbar-icon mobile-menu-toggle d-lg-none">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h4 class="navbar-title mb-0">Dashboard</h4>
+                </div>
+
+                <div class="navbar-right">
+                    <div class="dropdown">
+                        <div class="navbar-profile" data-toggle="dropdown">
+                            <div class="navbar-profile-info d-none d-md-block">
+                                <span class="navbar-profile-name">Md. Karim Ahmed</span>
+                                <span class="navbar-profile-role">Student • Roll: 123456</span>
+                            </div>
+                            <img src="https://ui-avatars.com/api/?name=Karim+Ahmed&background=0ea5e9&color=fff"
+                                alt="Student" class="avatar">
+                        </div>
+
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item">
+                                <i class="bi bi-person"></i> Profile
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <i class="bi bi-gear"></i> Settings
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../auth/login.html" class="dropdown-item">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="main-content page-animate">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Welcome Back, Karim!</h1>
+                        <p class="page-subtitle">Computer Technology • 5th Semester</p>
+                    </div>
+                </div>
+
+                <!-- Attendance Overview Cards -->
+                <div class="row g-4 mb-5 stagger-animate">
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="card card-hover">
+                            <div class="card-body text-center">
+                                <div class="progress-circle mx-auto mb-3">
+                                    <svg width="120" height="120">
+                                        <circle class="progress-circle-bg" cx="60" cy="60" r="52"></circle>
+                                        <circle class="progress-circle-value" cx="60" cy="60" r="52"
+                                            stroke-dasharray="326.7" stroke-dashoffset="65"
+                                            style="stroke: var(--success);"></circle>
+                                    </svg>
+                                    <div class="progress-circle-text">85%</div>
+                                </div>
+                                <h6 class="mb-1">Overall Attendance</h6>
+                                <p class="text-muted small mb-0">Required: 75%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="stat-card card-hover" style="background: var(--student-gradient);">
+                            <div class="card-body">
+                                <div class="stat-icon">
+                                    <i class="bi bi-book"></i>
+                                </div>
+                                <div class="stat-value counter" data-target="8" data-duration="2000">0</div>
+                                <div class="stat-label">Active Courses</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="stat-card card-hover"
+                            style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                            <div class="card-body">
+                                <div class="stat-icon">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                </div>
+                                <div class="stat-value counter" data-target="2" data-duration="2000">0</div>
+                                <div class="stat-label">Upcoming Exams</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="stat-card card-hover"
+                            style="background: linear-gradient(135deg, #10b981, #34d399);">
+                            <div class="card-body">
+                                <div class="stat-icon">
+                                    <i class="bi bi-trophy"></i>
+                                </div>
+                                <div class="stat-value">3.65</div>
+                                <div class="stat-label">Current CGPA</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course-wise Attendance & Upcoming Exams -->
+                <div class="row g-4 mb-5">
+                    <!-- Course Attendance -->
+                    <div class="col-12 col-lg-8">
+                        <div class="card card-hover">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-clipboard-data"></i> Course-wise Attendance</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-wrapper">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Course</th>
+                                                <th>Present</th>
+                                                <th>Absent</th>
+                                                <th>Total</th>
+                                                <th>Percentage</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <strong>Data Structures</strong><br>
+                                                    <small class="text-muted">CT-501</small>
+                                                </td>
+                                                <td><span class="badge badge-success">42</span></td>
+                                                <td><span class="badge badge-danger">6</span></td>
+                                                <td>48</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <div class="progress flex-1" style="height: 8px;">
+                                                            <div class="progress-bar"
+                                                                style="width: 87.5%; background: var(--success);"></div>
+                                                        </div>
+                                                        <strong class="text-success">87.5%</strong>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <strong>Computer Networks</strong><br>
+                                                    <small class="text-muted">CT-502</small>
+                                                </td>
+                                                <td><span class="badge badge-success">40</span></td>
+                                                <td><span class="badge badge-danger">7</span></td>
+                                                <td>47</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <div class="progress flex-1" style="height: 8px;">
+                                                            <div class="progress-bar"
+                                                                style="width: 85%; background: var(--success);"></div>
+                                                        </div>
+                                                        <strong class="text-success">85%</strong>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <strong>Web Technology</strong><br>
+                                                    <small class="text-muted">CT-503</small>
+                                                </td>
+                                                <td><span class="badge badge-success">35</span></td>
+                                                <td><span class="badge badge-danger">10</span></td>
+                                                <td>45</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <div class="progress flex-1" style="height: 8px;">
+                                                            <div class="progress-bar"
+                                                                style="width: 77.7%; background: var(--warning);"></div>
+                                                        </div>
+                                                        <strong class="text-warning">77.7%</strong>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="mt-3">
+                                    <a href="attendance.html" class="btn btn-outline w-100">
+                                        View Full Attendance Report <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Exams -->
+                    <div class="col-12 col-lg-4">
+                        <div class="card card-hover mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-calendar-event"></i> Upcoming Exams</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <h6 class="mb-1">Mid-Term Exam</h6>
+                                            <small class="text-muted">Data Structures</small>
+                                        </div>
+                                        <span class="badge badge-warning">Tomorrow</span>
+                                    </div>
+                                    <p class="small text-muted mb-2">
+                                        <i class="bi bi-clock"></i> 10:00 AM - 12:00 PM<br>
+                                        <i class="bi bi-geo-alt"></i> Hall Room 2
+                                    </p>
+                                    <a href="exam-participate.html" class="btn btn-sm btn-primary w-100">
+                                        View Details
+                                    </a>
+                                </div>
+
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <h6 class="mb-1">MCQ Test</h6>
+                                            <small class="text-muted">Web Technology</small>
+                                        </div>
+                                        <span class="badge badge-info">Dec 25</span>
+                                    </div>
+                                    <p class="small text-muted mb-2">
+                                        <i class="bi bi-clock"></i> 02:00 PM - 03:00 PM<br>
+                                        <i class="bi bi-laptop"></i> Online Exam
+                                    </p>
+                                    <button class="btn btn-sm btn-outline w-100">
+                                        View Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Academic Info -->
+                        <div class="card card-hover">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Academic Info</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <small class="text-muted">Department</small>
+                                    <div class="fw-semibold">Computer Technology</div>
+                                </div>
+                                <div class="mb-3">
+                                    <small class="text-muted">Current Semester</small>
+                                    <div class="fw-semibold">5th Semester</div>
+                                </div>
+                                <div class="mb-3">
+                                    <small class="text-muted">Session</small>
+                                    <div class="fw-semibold">2022-23</div>
+                                </div>
+                                <div>
+                                    <small class="text-muted">Class Shift</small>
+                                    <div class="fw-semibold">1st Shift (Morning)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Notices -->
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="card card-hover">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-megaphone"></i> Recent Notices & Announcements</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex gap-3 mb-4 pb-4 border-bottom">
+                                    <div class="avatar bg-danger text-white d-flex align-items-center justify-content-center"
+                                        style="min-width: 48px; height: 48px;">
+                                        <i class="bi bi-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="fw-semibold mb-1">Important: Mid-Term Exam Schedule</div>
+                                        <p class="text-muted small mb-2">
+                                            The mid-term examination for 5th semester will commence from December 20,
+                                            2025.
+                                            All students are requested to check the full schedule.
+                                        </p>
+                                        <small class="text-muted">Posted 2 hours ago</small>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex gap-3 mb-4 pb-4 border-bottom">
+                                    <div class="avatar bg-info text-white d-flex align-items-center justify-content-center"
+                                        style="min-width: 48px; height: 48px;">
+                                        <i class="bi bi-calendar-x"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="fw-semibold mb-1">Holiday Notice</div>
+                                        <p class="text-muted small mb-2">
+                                            The institute will remain closed on National Victory Day (December 16).
+                                        </p>
+                                        <small class="text-muted">Posted yesterday</small>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex gap-3">
+                                    <div class="avatar bg-success text-white d-flex align-items-center justify-content-center"
+                                        style="min-width: 48px; height: 48px;">
+                                        <i class="bi bi-trophy"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="fw-semibold mb-1">Result Published</div>
+                                        <p class="text-muted small mb-2">
+                                            4th semester final exam results have been published. Check your results now.
+                                        </p>
+                                        <small class="text-muted">Posted 2 days ago</small>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4">
+                                    <a href="notices.html" class="btn btn-outline w-100">
+                                        View All Notices <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-text">&copy; 2025 Cumilla Polytechnic Institute</div>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Help</a>
+                        <a href="#" class="footer-link">Support</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav d-lg-none">
+        <ul class="bottom-nav-list">
+            <li class="bottom-nav-item">
+                <a href="dashboard.html" class="bottom-nav-link active">
+                    <i class="bi bi-house-fill"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li class="bottom-nav-item">
+                <a href="attendance.html" class="bottom-nav-link">
+                    <i class="bi bi-clipboard-check"></i>
+                    <span>Attendance</span>
+                </a>
+            </li>
+            <li class="bottom-nav-item">
+                <a href="exam-participate.html" class="bottom-nav-link">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <span>Exams</span>
+                </a>
+            </li>
+            <li class="bottom-nav-item">
+                <a href="results.html" class="bottom-nav-link">
+                    <i class="bi bi-trophy"></i>
+                    <span>Results</span>
+                </a>
+            </li>
+            <li class="bottom-nav-item">
+                <a href="notices.html" class="bottom-nav-link">
+                    <i class="bi bi-megaphone"></i>
+                    <span>Notices</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="sidebar-overlay"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/app.js"></script>
+</body>
+
+</html>

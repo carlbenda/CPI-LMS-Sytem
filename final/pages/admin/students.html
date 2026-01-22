@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students Management - CPI Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <aside class="sidebar admin-theme">
+            <div class="sidebar-header">
+                <div class="institute-logo"><i class="bi bi-mortarboard-fill"></i></div>
+                <div class="sidebar-title">CPI Admin</div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html" class="nav-link"><i
+                                    class="bi bi-speedometer2"></i><span class="nav-link-text">Dashboard</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Academic</div>
+                    <ul>
+                        <li class="nav-item"><a href="departments.html" class="nav-link"><i
+                                    class="bi bi-building"></i><span class="nav-link-text">Departments</span></a></li>
+                        <li class="nav-item"><a href="sessions.html" class="nav-link"><i
+                                    class="bi bi-calendar-range"></i><span class="nav-link-text">Sessions</span></a>
+                        </li>
+                        <li class="nav-item"><a href="courses.html" class="nav-link"><i class="bi bi-book"></i><span
+                                    class="nav-link-text">Courses</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Users</div>
+                    <ul>
+                        <li class="nav-item"><a href="instructors.html" class="nav-link"><i
+                                    class="bi bi-person-workspace"></i><span
+                                    class="nav-link-text">Instructors</span></a></li>
+                        <li class="nav-item"><a href="students.html" class="nav-link active"><i
+                                    class="bi bi-people"></i><span class="nav-link-text">Students</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Operations</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="attendance.html" class="nav-link">
+                                <i class="bi bi-clipboard-check"></i>
+                                <span class="nav-link-text">Attendance</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="exams.html" class="nav-link">
+                                <i class="bi bi-file-earmark-text"></i>
+                                <span class="nav-link-text">Exams</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="results.html" class="nav-link">
+                                <i class="bi bi-trophy"></i>
+                                <span class="nav-link-text">Results</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="events.html" class="nav-link">
+                                <i class="bi bi-megaphone"></i>
+                                <span class="nav-link-text">Events & Notices</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="roles.html" class="nav-link">
+                                <i class="bi bi-shield-lock"></i>
+                                <span class="nav-link-text">Roles & Permissions</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <button class="sidebar-toggle">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+        </aside>
+
+        <div class="content-wrapper">
+            <nav class="navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggler">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h4 class="navbar-title mb-0">Students Management</h4>
+                </div>
+                <div class="navbar-right">
+                    <div class="navbar-icon dropdown">
+                        <a href="inbox.html" class="text-dark">
+                            <i class="bi bi-envelope"></i>
+                            <span class="badge">5</span>
+                        </a>
+                    </div>
+                    <!-- Dark Mode Toggle -->
+                    <div class="navbar-icon" id="theme-toggle" title="Toggle Dark Mode">
+                        <i class="bi bi-moon-stars-fill"></i>
+                    </div>
+                    <div class="dropdown">
+                        <div class="navbar-profile" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+                            <span class="navbar-profile-name d-none d-md-block">Admin User</span>
+                            <img src="https://ui-avatars.com/api/?name=Admin+User&background=1a2a6c&color=fff"
+                                alt="Admin" class="avatar">
+                        </div>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i> Settings</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="../auth/login.html"><i
+                                        class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="main-content page-animate">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <h1 class="page-title">Students Management</h1>
+                            <p class="page-subtitle">Manage all student records and enrollments</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+                                <i class="bi bi-plus-circle"></i> Add New Student
+                            </button>
+                            <button class="btn btn-outline">
+                                <i class="bi bi-upload"></i> Import CSV
+                            </button>
+                        </div>
+                    </div>
+                    <nav class="breadcrumb">
+                        <a href="dashboard.html" class="breadcrumb-item">Dashboard</a>
+                        <span class="breadcrumb-item active">Students</span>
+                    </nav>
+                </div>
+
+                <!-- Filters -->
+                <div class="card card-hover mb-4">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <select class="form-control">
+                                    <option>All Departments</option>
+                                    <option>Computer Technology</option>
+                                    <option>Civil Engineering</option>
+                                    <option>Electrical Engineering</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-control">
+                                    <option>All Semesters</option>
+                                    <option>1st Semester</option>
+                                    <option>3rd Semester</option>
+                                    <option>5th Semester</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-control">
+                                    <option>All Sessions</option>
+                                    <option>2022-23</option>
+                                    <option>2023-24</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" placeholder="Search by name or roll...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Table -->
+                <div class="card card-hover">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="bi bi-people"></i> Student List (2,847)</h5>
+                        <button class="btn btn-sm btn-outline">
+                            <i class="bi bi-download"></i> Export
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-wrapper">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Roll No.</th>
+                                        <th>Name</th>
+                                        <th>Department</th>
+                                        <th>Semester</th>
+                                        <th>Session</th>
+                                        <th>Contact</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>123456</strong></td>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <img src="https://ui-avatars.com/api/?name=Karim+Ahmed&background=random"
+                                                    class="avatar-sm" alt="">
+                                                <strong>Md. Karim Ahmed</strong>
+                                            </div>
+                                        </td>
+                                        <td>Computer Technology</td>
+                                        <td>5th Semester</td>
+                                        <td>2022-23</td>
+                                        <td>
+                                            <small class="text-muted">
+                                                <i class="bi bi-envelope"></i> karim@example.com<br>
+                                                <i class="bi bi-phone"></i> +880 1712-345678
+                                            </small>
+                                        </td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td>
+                                            <div class="d-flex gap-1">
+                                                <button class="btn btn-sm btn-outline" title="View"><i
+                                                        class="bi bi-eye"></i></button>
+                                                <button class="btn btn-sm btn-outline" title="Edit"
+                                                    data-bs-toggle="modal" data-bs-target="#editStudentModal"><i
+                                                        class="bi bi-pencil"></i></button>
+                                                <button class="btn btn-sm btn-outline text-danger" title="Delete"><i
+                                                        class="bi bi-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>123457</strong></td>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <img src="https://ui-avatars.com/api/?name=Fatima+Akter&background=random"
+                                                    class="avatar-sm" alt="">
+                                                <strong>Fatima Akter</strong>
+                                            </div>
+                                        </td>
+                                        <td>Computer Technology</td>
+                                        <td>5th Semester</td>
+                                        <td>2022-23</td>
+                                        <td>
+                                            <small class="text-muted">
+                                                <i class="bi bi-envelope"></i> fatima@example.com<br>
+                                                <i class="bi bi-phone"></i> +880 1812-345678
+                                            </small>
+                                        </td>
+                                        <td><span class="badge badge-success">Active</span></td>
+                                        <td>
+                                            <div class="d-flex gap-1">
+                                                <button class="btn btn-sm btn-outline" title="View"><i
+                                                        class="bi bi-eye"></i></button>
+                                                <button class="btn btn-sm btn-outline" title="Edit"><i
+                                                        class="bi bi-pencil"></i></button>
+                                                <button class="btn btn-sm btn-outline text-danger" title="Delete"><i
+                                                        class="bi bi-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {{-- @foreach($students as $student) in Laravel --}}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="pagination mt-4">
+                            <button class="btn btn-sm btn-outline" disabled><i class="bi bi-chevron-left"></i></button>
+                            <button class="btn btn-sm active">1</button>
+                            <button class="btn btn-sm btn-outline">2</button>
+                            <button class="btn btn-sm btn-outline">3</button>
+                            <span class="mx-2">...</span>
+                            <button class="btn btn-sm btn-outline">57</button>
+                            <button class="btn btn-sm btn-outline"><i class="bi bi-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-text">&copy; 2025 Cumilla Polytechnic Institute</div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div class="modal fade" id="addStudentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-person-plus"></i> Add New Student</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <h6 class="mb-3 text-primary border-bottom pb-2">Academic Information</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3">
+                                <label class="form-label">Registration Number <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" required placeholder="e.g. 1502045628">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Board Roll Number <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" required placeholder="e.g. 123456">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Class Roll Number</label>
+                                <input type="text" class="form-control" placeholder="e.g. 01">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Admission Year</label>
+                                <input type="number" class="form-control" value="2024">
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Department <span class="text-danger">*</span></label>
+                                <select class="form-select" required>
+                                    <option value="" selected disabled>Select Department</option>
+                                    <option>Computer Technology</option>
+                                    <option>Civil Engineering</option>
+                                    <option>Electrical Engineering</option>
+                                    <option>Mechanical Engineering</option>
+                                    <option>Electronics Technology</option>
+                                    <option>Power Technology</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Shift <span class="text-danger">*</span></label>
+                                <select class="form-select" required>
+                                    <option>1st Shift</option>
+                                    <option>2nd Shift</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Semester <span class="text-danger">*</span></label>
+                                <select class="form-select" required>
+                                    <option>1st Semester</option>
+                                    <option>2nd Semester</option>
+                                    <option>3rd Semester</option>
+                                    <option>4th Semester</option>
+                                    <option>5th Semester</option>
+                                    <option>6th Semester</option>
+                                    <option>7th Semester</option>
+                                    <option>8th Semester</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Session <span class="text-danger">*</span></label>
+                                <select class="form-select" required>
+                                    <option>2024-2025</option>
+                                    <option>2023-2024</option>
+                                    <option>2022-2023</option>
+                                    <option>2021-2022</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <h6 class="mb-3 text-primary border-bottom pb-2">Personal Information</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">Full Name (English) <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" required placeholder="Same as SSC Certificate">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Full Name (Bangla)</label>
+                                <input type="text" class="form-control" placeholder="বাংলায় নাম">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Date of Birth <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Gender</label>
+                                <select class="form-select">
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Religion</label>
+                                <select class="form-select">
+                                    <option>Islam</option>
+                                    <option>Hinduism</option>
+                                    <option>Christianity</option>
+                                    <option>Buddhism</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Blood Group</label>
+                                <select class="form-select">
+                                    <option value="">Unknown</option>
+                                    <option>A+</option>
+                                    <option>A-</option>
+                                    <option>B+</option>
+                                    <option>B-</option>
+                                    <option>AB+</option>
+                                    <option>AB-</option>
+                                    <option>O+</option>
+                                    <option>O-</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">National ID / Birth Cert.</label>
+                                <input type="text" class="form-control">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control" required placeholder="+880">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" placeholder="student@example.com">
+                            </div>
+                        </div>
+
+                        <h6 class="mb-3 text-primary border-bottom pb-2">Guardian Information</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Father's Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Father's Phone</label>
+                                <input type="tel" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Mother's Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Mother's Phone</label>
+                                <input type="tel" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Local Guardian's Name</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Local Guardian's Phone</label>
+                                <input type="tel" class="form-control">
+                            </div>
+                        </div>
+
+                        <h6 class="mb-3 text-primary border-bottom pb-2">Address & Documents</h6>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Present Address</label>
+                                <textarea class="form-control" rows="2"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Permanent Address</label>
+                                <textarea class="form-control" rows="2"></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Student Photo</label>
+                                <input type="file" class="form-control" accept="image/*">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Documents (SSC, etc.)</label>
+                                <input type="file" class="form-control" multiple>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Save Student Info</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div class="modal fade" id="editStudentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Student Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <h6 class="mb-3 text-primary border-bottom pb-2">Academic Information</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3">
+                                <label class="form-label">Registration Number</label>
+                                <input type="text" class="form-control" value="1502045628" readonly>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Board Roll Number</label>
+                                <input type="text" class="form-control" value="123456" readonly>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Class Roll Number</label>
+                                <input type="text" class="form-control" value="01">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Department</label>
+                                <select class="form-select">
+                                    <option selected>Computer Technology</option>
+                                    <option>Civil Engineering</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Semester</label>
+                                <select class="form-select">
+                                    <option selected>5th Semester</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Session</label>
+                                <select class="form-select">
+                                    <option selected>2022-2023</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Shift</label>
+                                <select class="form-select">
+                                    <option selected>1st Shift</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <h6 class="mb-3 text-primary border-bottom pb-2">Personal Information</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" value="Md. Karim Ahmed">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Mobile Number</label>
+                                <input type="tel" class="form-control" value="+880 1712-345678">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" value="karim@example.com">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Present Address</label>
+                                <textarea class="form-control" rows="2">Cumilla, Bangladesh</textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Update Profile</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/app.js"></script>
+</body>
+
+</html>

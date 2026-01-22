@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sessions - CPI Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <aside class="sidebar admin-theme">
+            <div class="sidebar-header">
+                <div class="institute-logo"><i class="bi bi-mortarboard-fill"></i></div>
+                <div class="sidebar-title">CPI Admin</div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html" class="nav-link"><i
+                                    class="bi bi-speedometer2"></i><span class="nav-link-text">Dashboard</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Academic</div>
+                    <ul>
+                        <li class="nav-item"><a href="departments.html" class="nav-link"><i
+                                    class="bi bi-building"></i><span class="nav-link-text">Departments</span></a></li>
+                        <li class="nav-item"><a href="sessions.html" class="nav-link active"><i
+                                    class="bi bi-calendar-range"></i><span class="nav-link-text">Sessions</span></a>
+                        </li>
+                        <li class="nav-item"><a href="semesters.html" class="nav-link"><i
+                                    class="bi bi-grid-3x3"></i><span class="nav-link-text">Semesters</span></a></li>
+                        <li class="nav-item"><a href="classes.html" class="nav-link"><i
+                                    class="bi bi-calendar3"></i><span class="nav-link-text">Classes</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">People</div>
+                    <ul>
+                        <li class="nav-item"><a href="instructors.html" class="nav-link"><i
+                                    class="bi bi-person-workspace"></i><span
+                                    class="nav-link-text">Instructors</span></a></li>
+                        <li class="nav-item"><a href="students.html" class="nav-link"><i class="bi bi-people"></i><span
+                                    class="nav-link-text">Students</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Operations</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="attendance.html" class="nav-link">
+                                <i class="bi bi-clipboard-check"></i>
+                                <span class="nav-link-text">Attendance</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="exams.html" class="nav-link">
+                                <i class="bi bi-file-earmark-text"></i>
+                                <span class="nav-link-text">Exams</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="results.html" class="nav-link">
+                                <i class="bi bi-trophy"></i>
+                                <span class="nav-link-text">Results</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="events.html" class="nav-link">
+                                <i class="bi bi-megaphone"></i>
+                                <span class="nav-link-text">Events & Notices</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="roles.html" class="nav-link">
+                                <i class="bi bi-shield-lock"></i>
+                                <span class="nav-link-text">Roles & Permissions</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <div class="content-wrapper">
+            <nav class="navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggler">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h4 class="navbar-title mb-0">Sessions</h4>
+                </div>
+                <div class="navbar-right">
+                    <div class="navbar-icon" id="theme-toggle" title="Toggle Dark Mode">
+                        <i class="bi bi-moon-stars-fill"></i>
+                    </div>
+                    <div class="navbar-icon dropdown">
+                        <a href="inbox.html" class="text-dark">
+                            <i class="bi bi-envelope"></i>
+                            <span class="badge">5</span>
+                        </a>
+                    </div>
+                    <div class="dropdown">
+                        <div class="navbar-profile" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+                            <img src="https://ui-avatars.com/api/?name=Admin&background=1a2a6c&color=fff" alt="Admin"
+                                class="avatar">
+                        </div>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i> Settings</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="../auth/login.html"><i
+                                        class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="main-content page-animate">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <h1 class="page-title">Academic Sessions</h1>
+                            <p class="page-subtitle">Manage academic year sessions</p>
+                        </div>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addSessionModal">
+                            <i class="bi bi-plus-circle"></i> Add Session
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sessions Grid -->
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card card-hover border-success">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h5 class="mb-1">2024-25</h5>
+                                        <span class="badge badge-success">Active</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-icon"><i
+                                            class="bi bi-three-dots-vertical"></i></button>
+                                </div>
+
+                                <div class="mb-3">
+                                    <small class="text-muted d-block">Start: July 1, 2024</small>
+                                    <small class="text-muted d-block">End: June 30, 2025</small>
+                                </div>
+
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <div class="text-center p-2 bg-light rounded">
+                                            <div class="fw-bold">1,248</div>
+                                            <small class="text-muted">Students</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="text-center p-2 bg-light rounded">
+                                            <div class="fw-bold">8</div>
+                                            <small class="text-muted">Depts</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline flex-1"><i class="bi bi-eye"></i>
+                                        View</button>
+                                    <button class="btn btn-sm btn-primary flex-1" data-bs-toggle="modal"
+                                        data-bs-target="#editSessionModal"><i class="bi bi-pencil"></i>
+                                        Edit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card card-hover">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h5 class="mb-1">2023-24</h5>
+                                        <span class="badge badge-info">Completed</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-icon"><i
+                                            class="bi bi-three-dots-vertical"></i></button>
+                                </div>
+
+                                <div class="mb-3">
+                                    <small class="text-muted d-block">Start: July 1, 2023</small>
+                                    <small class="text-muted d-block">End: June 30, 2024</small>
+                                </div>
+
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <div class="text-center p-2 bg-light rounded">
+                                            <div class="fw-bold">1,156</div>
+                                            <small class="text-muted">Students</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="text-center p-2 bg-light rounded">
+                                            <div class="fw-bold">8</div>
+                                            <small class="text-muted">Depts</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline flex-1"><i class="bi bi-eye"></i>
+                                        View</button>
+                                    <button class="btn btn-sm btn-outline flex-1"><i class="bi bi-archive"></i>
+                                        Archive</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card card-hover">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h5 class="mb-1">2022-23</h5>
+                                        <span class="badge"
+                                            style="background: var(--gray-300); color: var(--gray-700);">Archived</span>
+                                    </div>
+                                    <button class="btn btn-sm btn-icon"><i
+                                            class="bi bi-three-dots-vertical"></i></button>
+                                </div>
+
+                                <div class="mb-3">
+                                    <small class="text-muted d-block">Start: July 1, 2022</small>
+                                    <small class="text-muted d-block">End: June 30, 2023</small>
+                                </div>
+
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <div class="text-center p-2 bg-light rounded">
+                                            <div class="fw-bold">1,089</div>
+                                            <small class="text-muted">Students</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="text-center p-2 bg-light rounded">
+                                            <div class="fw-bold">8</div>
+                                            <small class="text-muted">Depts</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-sm btn-outline w-100"><i class="bi bi-eye"></i> View
+                                    Archive</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Session Modal -->
+    <div class="modal fade" id="addSessionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create New Session</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Session Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="e.g. 2025-26" required>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <label class="form-label">Start Date <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">End Date <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select">
+                                <option selected>Active</option>
+                                <option>Inactive/Plan</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Notes</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Create Session</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Session Modal -->
+    <div class="modal fade" id="editSessionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Session</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Session Name</label>
+                            <input type="text" class="form-control" value="2024-25">
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <label class="form-label">Start Date</label>
+                                <input type="date" class="form-control" value="2024-07-01">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">End Date</label>
+                                <input type="date" class="form-control" value="2025-06-30">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select">
+                                <option selected>Active</option>
+                                <option>Completed</option>
+                                <option>Archived</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Notes</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/app.js"></script>
+</body>
+
+</html>

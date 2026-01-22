@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes - CPI Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <aside class="sidebar admin-theme">
+            <div class="sidebar-header">
+                <div class="institute-logo"><i class="bi bi-mortarboard-fill"></i></div>
+                <div class="sidebar-title">CPI Admin</div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html" class="nav-link"><i
+                                    class="bi bi-speedometer2"></i><span class="nav-link-text">Dashboard</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Academic</div>
+                    <ul>
+                        <li class="nav-item"><a href="departments.html" class="nav-link"><i
+                                    class="bi bi-building"></i><span class="nav-link-text">Departments</span></a></li>
+                        <li class="nav-item"><a href="sessions.html" class="nav-link"><i
+                                    class="bi bi-calendar-range"></i><span class="nav-link-text">Sessions</span></a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="semesters.html" class="nav-link">
+                                <i class="bi bi-calendar3"></i>
+                                <span class="nav-link-text">Semesters</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="classes.html" class="nav-link active">
+                                <i class="bi bi-door-open"></i>
+                                <span class="nav-link-text">Classes</span>
+                            </a>
+                        </li>
+                        <li class="nav-item"><a href="courses.html" class="nav-link"><i class="bi bi-book"></i><span
+                                    class="nav-link-text">Courses</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Users</div>
+                    <ul>
+                        <li class="nav-item"><a href="instructors.html" class="nav-link"><i
+                                    class="bi bi-person-workspace"></i><span
+                                    class="nav-link-text">Instructors</span></a></li>
+                        <li class="nav-item"><a href="students.html" class="nav-link"><i class="bi bi-people"></i><span
+                                    class="nav-link-text">Students</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Operations</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="attendance.html" class="nav-link">
+                                <i class="bi bi-clipboard-check"></i>
+                                <span class="nav-link-text">Attendance</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="exams.html" class="nav-link">
+                                <i class="bi bi-file-earmark-text"></i>
+                                <span class="nav-link-text">Exams</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="results.html" class="nav-link">
+                                <i class="bi bi-trophy"></i>
+                                <span class="nav-link-text">Results</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="events.html" class="nav-link">
+                                <i class="bi bi-megaphone"></i>
+                                <span class="nav-link-text">Events & Notices</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <ul>
+                        <li class="nav-item">
+                            <a href="roles.html" class="nav-link">
+                                <i class="bi bi-shield-lock"></i>
+                                <span class="nav-link-text">Roles & Permissions</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <div class="content-wrapper">
+            <nav class="navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggler">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h4 class="navbar-title mb-0">Classes</h4>
+                </div>
+                <div class="navbar-right">
+                    <div class="navbar-icon" id="theme-toggle" title="Toggle Dark Mode">
+                        <i class="bi bi-moon-stars-fill"></i>
+                    </div>
+                    <div class="navbar-icon dropdown">
+                        <a href="inbox.html" class="text-dark">
+                            <i class="bi bi-envelope"></i>
+                            <span class="badge">5</span>
+                        </a>
+                    </div>
+                    <div class="dropdown">
+                        <div class="navbar-profile" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+                            <img src="https://ui-avatars.com/api/?name=Admin&background=1a2a6c&color=fff" alt="Admin"
+                                class="avatar">
+                        </div>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i> Settings</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="../auth/login.html"><i
+                                        class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="main-content page-animate">
+                <div class="page-header">
+                    <div class="page-header-top">
+                        <div>
+                            <h1 class="page-title">Class Management</h1>
+                            <p class="page-subtitle">Manage class schedules and routines</p>
+                        </div>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addClassModal">
+                            <i class="bi bi-plus-circle"></i> Create Class Schedule
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="card card-hover mb-4">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <select class="form-control">
+                                    <option>All Departments</option>
+                                    <option>Computer Technology</option>
+                                    <option>Civil Engineering</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-control">
+                                    <option>All Semesters</option>
+                                    <option>1st</option>
+                                    <option>3rd</option>
+                                    <option>5th</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-control">
+                                    <option>All Days</option>
+                                    <option>Sunday</option>
+                                    <option>Monday</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" placeholder="Search...">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Classes Table -->
+                <div class="card card-hover">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-table"></i> Class Schedule</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-wrapper">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Day & Time</th>
+                                        <th>Course</th>
+                                        <th>Department</th>
+                                        <th>Semester</th>
+                                        <th>Instructor</th>
+                                        <th>Room</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex flex-column">
+                                                <span class="fw-bold">Sunday</span>
+                                                <small class="text-muted">10:00 AM - 11:30 AM</small>
+                                            </div>
+                                        </td>
+                                        <td><strong>Programming in C</strong></td>
+                                        <td>Computer Technology</td>
+                                        <td>1st Semester</td>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <img src="https://ui-avatars.com/api/?name=Ahmed+Khan&background=random"
+                                                    class="avatar-sm rounded-circle" alt="">
+                                                <span>Dr. Ahmed Khan</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-light border">Room 302</span></td>
+                                        <td>
+                                            <div class="d-flex gap-1">
+                                                <button class="btn btn-sm btn-outline" data-bs-toggle="modal"
+                                                    data-bs-target="#editClassModal"><i
+                                                        class="bi bi-pencil"></i></button>
+                                                <button class="btn btn-sm btn-outline text-danger"><i
+                                                        class="bi bi-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex flex-column">
+                                                <span class="fw-bold">Monday</span>
+                                                <small class="text-muted">02:00 PM - 03:30 PM</small>
+                                            </div>
+                                        </td>
+                                        <td><strong>Circuit Analysis</strong></td>
+                                        <td>Electrical Technology</td>
+                                        <td>3rd Semester</td>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <img src="https://ui-avatars.com/api/?name=Rahim+Uddin&background=random"
+                                                    class="avatar-sm rounded-circle" alt="">
+                                                <span>Ing. Rahim Uddin</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-light border">Lab 4</span></td>
+                                        <td>
+                                            <div class="d-flex gap-1">
+                                                <button class="btn btn-sm btn-outline" data-bs-toggle="modal"
+                                                    data-bs-target="#editClassModal"><i
+                                                        class="bi bi-pencil"></i></button>
+                                                <button class="btn btn-sm btn-outline text-danger"><i
+                                                        class="bi bi-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Class Modal -->
+    <div class="modal fade" id="addClassModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Schedule New Class</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Department <span class="text-danger">*</span></label>
+                                <select class="form-select" required>
+                                    <option>Computer Technology</option>
+                                    <option>Civil Engineering</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Semester <span class="text-danger">*</span></label>
+                                <select class="form-select" required>
+                                    <option>1st Semester</option>
+                                    <option>3rd Semester</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Course <span class="text-danger">*</span></label>
+                                <select class="form-select" required>
+                                    <option>Programming in C</option>
+                                    <option>Physics 1</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Instructor <span class="text-danger">*</span></label>
+                                <select class="form-select" required>
+                                    <option>Dr. Ahmed Khan</option>
+                                    <option>Prof. Sarah Islam</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Day <span class="text-danger">*</span></label>
+                                <select class="form-select" required>
+                                    <option>Sunday</option>
+                                    <option>Monday</option>
+                                    <option>Tuesday</option>
+                                    <option>Wednesday</option>
+                                    <option>Thursday</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Start Time <span class="text-danger">*</span></label>
+                                <input type="time" class="form-control" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">End Time <span class="text-danger">*</span></label>
+                                <input type="time" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Room / Lab <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" placeholder="e.g. Room 302 or Lab 1" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Save Schedule</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Class Modal -->
+    <div class="modal fade" id="editClassModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Class Schedule</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Department</label>
+                                <select class="form-select">
+                                    <option selected>Computer Technology</option>
+                                    <option>Civil Engineering</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Semester</label>
+                                <select class="form-select">
+                                    <option selected>1st Semester</option>
+                                    <option>3rd Semester</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Course</label>
+                                <select class="form-select">
+                                    <option selected>Programming in C</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Instructor</label>
+                                <select class="form-select">
+                                    <option selected>Dr. Ahmed Khan</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Day</label>
+                                <select class="form-select">
+                                    <option selected>Sunday</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Start Time</label>
+                                <input type="time" class="form-control" value="10:00">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">End Time</label>
+                                <input type="time" class="form-control" value="11:30">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Room / Lab</label>
+                                <input type="text" class="form-control" value="Room 302">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Update Schedule</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/app.js"></script>
+</body>
+
+</html>

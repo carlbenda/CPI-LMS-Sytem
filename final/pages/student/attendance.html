@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance - CPI Student</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/layouts.css">
+
+    <style>
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .calendar-header {
+            text-align: center;
+            font-weight: 600;
+            padding: 12px;
+            background: var(--gray-100);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-day.present {
+            background: var(--success-light);
+            color: var(--success);
+            border: 2px solid var(--success);
+        }
+
+        .calendar-day.absent {
+            background: var(--danger-light);
+            color: var(--danger);
+            border: 2px solid var(--danger);
+        }
+
+        .calendar-day.holiday {
+            background: var(--gray-200);
+            color: var(--gray-500);
+        }
+
+        .calendar-day.today {
+            border: 2px solid var(--student-primary);
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <aside class="sidebar student-theme d-none d-lg-block">
+            <div class="sidebar-header">
+                <div class="institute-logo"><i class="bi bi-mortarboard-fill"></i></div>
+                <div class="sidebar-title">CPI Student</div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="bi bi-house"></i><span
+                                class="nav-link-text">Dashboard</span></a></li>
+                    <li class="nav-item"><a href="attendance.html" class="nav-link active"><i
+                                class="bi bi-clipboard-check"></i><span class="nav-link-text">My Attendance</span></a>
+                    </li>
+                    <li class="nav-item"><a href="exam-participate.html" class="nav-link"><i
+                                class="bi bi-file-earmark-text"></i><span class="nav-link-text">Exams</span></a></li>
+                    <li class="nav-item"><a href="results.html" class="nav-link"><i class="bi bi-trophy"></i><span
+                                class="nav-link-text">Results</span></a></li>
+                    <li class="nav-item"><a href="notices.html" class="nav-link"><i class="bi bi-megaphone"></i><span
+                                class="nav-link-text">Notices</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="content-wrapper">
+            <nav class="navbar">
+                <div class="navbar-left">
+                    <h4 class="navbar-title mb-0">My Attendance</h4>
+                </div>
+                <div class="navbar-right">
+                    <div class="dropdown">
+                        <div class="navbar-profile" data-toggle="dropdown">
+                            <img src="https://ui-avatars.com/api/?name=Karim&background=0ea5e9&color=fff" alt="Student"
+                                class="avatar">
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="main-content page-animate">
+                <div class="page-header">
+                    <h1 class="page-title">Attendance Record</h1>
+                    <p class="page-subtitle">Track your attendance across all courses</p>
+                </div>
+
+                <!-- Overall Stats -->
+                <div class="row g-4 mb-5">
+                    <div class="col-md-3">
+                        <div class="card card-hover text-center">
+                            <div class="card-body">
+                                <div class="progress-circle mx-auto mb-3">
+                                    <svg width="120" height="120">
+                                        <circle class="progress-circle-bg" cx="60" cy="60" r="52"></circle>
+                                        <circle class="progress-circle-value" cx="60" cy="60" r="52"
+                                            stroke-dasharray="326.7" stroke-dashoffset="49"
+                                            style="stroke: var(--success);"></circle>
+                                    </svg>
+                                    <div class="progress-circle-text">85%</div>
+                                </div>
+                                <h6>Overall Attendance</h6>
+                                <small class="text-muted">Required: 75%</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                            <div class="card-body text-center text-white">
+                                <div class="stat-value counter" data-target="168">0</div>
+                                <div class="stat-label">Total Present</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card" style="background: linear-gradient(135deg, #ef4444, #f87171);">
+                            <div class="card-body text-center text-white">
+                                <div class="stat-value counter" data-target="30">0</div>
+                                <div class="stat-label">Total Absent</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);">
+                            <div class="card-body text-center text-white">
+                                <div class="stat-value counter" data-target="198">0</div>
+                                <div class="stat-label">Total Classes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course-wise Detailed Attendance -->
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="card card-hover">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-calendar-month"></i> December 2025 - Data Structures
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="calendar mb-4">
+                                    <div class="calendar-header">Sun</div>
+                                    <div class="calendar-header">Mon</div>
+                                    <div class="calendar-header">Tue</div>
+                                    <div class="calendar-header">Wed</div>
+                                    <div class="calendar-header">Thu</div>
+                                    <div class="calendar-header">Fri</div>
+                                    <div class="calendar-header">Sat</div>
+
+                                    <div class="calendar-day">1</div>
+                                    <div class="calendar-day present" title="Present">2</div>
+                                    <div class="calendar-day present" title="Present">3</div>
+                                    <div class="calendar-day present" title="Present">4</div>
+                                    <div class="calendar-day absent" title="Absent">5</div>
+                                    <div class="calendar-day holiday">6</div>
+                                    <div class="calendar-day holiday">7</div>
+
+                                    <div class="calendar-day">8</div>
+                                    <div class="calendar-day present">9</div>
+                                    <div class="calendar-day present">10</div>
+                                    <div class="calendar-day present">11</div>
+                                    <div class="calendar-day present">12</div>
+                                    <div class="calendar-day holiday">13</div>
+                                    <div class="calendar-day holiday">14</div>
+
+                                    <div class="calendar-day">15</div>
+                                    <div class="calendar-day holiday">16</div>
+                                    <div class="calendar-day present">17</div>
+                                    <div class="calendar-day present">18</div>
+                                    <div class="calendar-day today present">19</div>
+                                    <div class="calendar-day">20</div>
+                                    <div class="calendar-day">21</div>
+                                </div>
+
+                                <div class="d-flex gap-4 justify-content-center">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div
+                                            style="width: 20px; height: 20px; background: var(--success-light); border: 2px solid var(--success); border-radius: 4px;">
+                                        </div>
+                                        <span>Present</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div
+                                            style="width: 20px; height: 20px; background: var(--danger-light); border: 2px solid var(--danger); border-radius: 4px;">
+                                        </div>
+                                        <span>Absent</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div
+                                            style="width: 20px; height: 20px; background: var(--gray-200); border-radius: 4px;">
+                                        </div>
+                                        <span>Holiday</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="card card-hover mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-book"></i> Select Course</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary">Data Structures</button>
+                                    <button class="btn btn-outline">Computer Networks</button>
+                                    <button class="btn btn-outline">Web Technology</button>
+                                    <button class="btn btn-outline">Database Management</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-hover">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Monthly Summary</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Present</span>
+                                        <strong class="text-success">14</strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Absent</span>
+                                        <strong class="text-danger">1</strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Total Classes</span>
+                                        <strong>15</strong>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="fw-bold">Percentage</span>
+                                        <strong class="text-success">93.3%</strong>
+                                    </div>
+                                </div>
+                                <div class="progress" style="height: 12px;">
+                                    <div class="progress-bar" style="width: 93.3%; background: var(--success);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-text">&copy; 2025 Cumilla Polytechnic Institute</div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav d-lg-none">
+        <ul class="bottom-nav-list">
+            <li class="bottom-nav-item"><a href="dashboard.html" class="bottom-nav-link"><i
+                        class="bi bi-house"></i><span>Home</span></a></li>
+            <li class="bottom-nav-item"><a href="attendance.html" class="bottom-nav-link active"><i
+                        class="bi bi-clipboard-check-fill"></i><span>Attendance</span></a></li>
+            <li class="bottom-nav-item"><a href="exam-participate.html" class="bottom-nav-link"><i
+                        class="bi bi-file-earmark-text"></i><span>Exams</span></a></li>
+            <li class="bottom-nav-item"><a href="results.html" class="bottom-nav-link"><i
+                        class="bi bi-trophy"></i><span>Results</span></a></li>
+            <li class="bottom-nav-item"><a href="notices.html" class="bottom-nav-link"><i
+                        class="bi bi-megaphone"></i><span>Notices</span></a></li>
+        </ul>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/app.js"></script>
+</body>
+
+</html>

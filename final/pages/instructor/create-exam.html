@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Exam - CPI Instructor</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/animations.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="../../assets/css/layouts.css">
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <aside class="sidebar instructor-theme">
+            <div class="sidebar-header">
+                <div class="institute-logo"><i class="bi bi-mortarboard-fill"></i></div>
+                <div class="sidebar-title">CPI Instructor</div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <ul>
+                        <li class="nav-item"><a href="dashboard.html" class="nav-link"><i
+                                    class="bi bi-speedometer2"></i><span class="nav-link-text">Dashboard</span></a></li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Examinations</div>
+                    <ul>
+                        <li class="nav-item"><a href="create-exam.html" class="nav-link active"><i
+                                    class="bi bi-plus-circle"></i><span class="nav-link-text">Create Exam</span></a>
+                        </li>
+                        <li class="nav-item"><a href="question-bank.html" class="nav-link"><i
+                                    class="bi bi-journal-text"></i><span class="nav-link-text">Question Bank</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <div class="content-wrapper">
+            <nav class="navbar">
+                <div class="navbar-left">
+                    <h4 class="navbar-title mb-0">Create New Exam</h4>
+                </div>
+                <div class="navbar-right">
+                    <div class="dropdown">
+                        <div class="navbar-profile" data-toggle="dropdown">
+                            <img src="https://ui-avatars.com/api/?name=Ahmed&background=2563eb&color=fff"
+                                alt="Instructor" class="avatar">
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="main-content page-animate">
+                <div class="page-header">
+                    <h1 class="page-title">Create New Exam</h1>
+                    <p class="page-subtitle">Set up a new examination for your course</p>
+                </div>
+
+                <!-- Exam Creation Form -->
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="card card-hover">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Exam Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="row g-3">
+                                        <div class="col-12">
+                                            <label class="form-label">Exam Title *</label>
+                                            <input type="text" class="form-control"
+                                                placeholder="e.g., Mid-Term Exam 2025" required>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Course *</label>
+                                            <select class="form-control" required>
+                                                <option>Data Structures</option>
+                                                <option>Computer Networks</option>
+                                                <option>Database Management</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Class *</label>
+                                            <select class="form-control" required>
+                                                <option>CT 5th Semester</option>
+                                                <option>CT 3rd Semester</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Exam Type *</label>
+                                            <select class="form-control" required>
+                                                <option>MCQ (Multiple Choice)</option>
+                                                <option>Written (Subjective)</option>
+                                                <option>Mixed (MCQ + Written)</option>
+                                                <option>Practical/Lab</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Total Marks *</label>
+                                            <input type="number" class="form-control" placeholder="e.g., 60" required>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Exam Date *</label>
+                                            <input type="date" class="form-control" required>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Start Time *</label>
+                                            <input type="time" class="form-control" required>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Duration (minutes) *</label>
+                                            <input type="number" class="form-control" placeholder="e.g., 90" required>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Exam Location</label>
+                                            <input type="text" class="form-control" placeholder="e.g., Hall Room 2">
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label">Instructions (Optional)</label>
+                                            <textarea class="form-control" rows="4"
+                                                placeholder="Enter exam instructions for students..."></textarea>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- MCQ Settings (conditional) -->
+                        <div class="card card-hover mt-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-gear"></i> MCQ Settings</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Number of Questions</label>
+                                        <input type="number" class="form-control" placeholder="e.g., 30" value="30">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label">Marks per Question</label>
+                                        <input type="number" class="form-control" placeholder="e.g., 2" value="2">
+                                    </div>
+
+                                    <div class="col-12">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="randomize" checked>
+                                            <label class="form-check-label" for="randomize">
+                                                Randomize question order for each student
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="showResults">
+                                            <label class="form-check-label" for="showResults">
+                                                Show results immediately after submission
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="negativeMarking">
+                                            <label class="form-check-label" for="negativeMarking">
+                                                Enable negative marking (−0.5 per wrong answer)
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="col-lg-4">
+                        <div class="card card-hover mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-lightbulb"></i> Quick Guide</h5>
+                            </div>
+                            <div class="card-body">
+                                <ol class="ps-3 mb-0">
+                                    <li class="mb-2">Fill in exam basic details</li>
+                                    <li class="mb-2">Choose exam type (MCQ/Written)</li>
+                                    <li class="mb-2">Configure exam settings</li>
+                                    <li class="mb-2">Add questions from question bank</li>
+                                    <li class="mb-0">Review and publish exam</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="card card-hover">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-calendar-check"></i> Upcoming Step</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted">After saving exam details, you'll be able to:</p>
+                                <ul class="mb-0">
+                                    <li>Add questions from question bank</li>
+                                    <li>Create new questions</li>
+                                    <li>Set question difficulty levels</li>
+                                    <li>Preview the exam</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-end gap-3 mt-4">
+                    <a href="dashboard.html" class="btn btn-outline">Cancel</a>
+                    <button class="btn btn-outline">Save as Draft</button>
+                    <button class="btn btn-primary btn-lg">
+                        <i class="bi bi-arrow-right"></i> Next: Add Questions
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/app.js"></script>
+</body>
+
+</html>
